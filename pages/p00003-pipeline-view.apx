@@ -1,0 +1,146 @@
+page 3 (
+    name: Pipeline View
+    alias: PIPELINE-VIEW
+    title: Pipeline View
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @/title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @/breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region pipeline-view (
+        name: Pipeline View
+        type: chart
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        chart {
+            type: pie
+        }
+        chartLayout {
+            height: 400
+        }
+        value {
+            format: decimal
+            decimalPlaces: 0
+            formatScaling: none
+        }
+
+        series series-1 (
+            name: Series 1
+            execution {
+                sequence: 10
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    SELECT STAGE,
+                           COUNT(*) AS STAGE_COUNT
+                    FROM OPPORTUNITIES
+                    GROUP BY STAGE;
+                    ```
+            }
+            columnMapping {
+                label: STAGE
+                value: STAGE_COUNT
+            }
+            label {
+                show: true
+            }
+        )
+
+    )
+
+    button back (
+        buttonName: back
+        label: Back
+        layout {
+            sequence: 20
+            region: @pipeline-view
+            slot: bottom
+            horizontalAlignment: left
+        }
+        appearance {
+            buttonTemplate: @/icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--small
+                t-Button--simple
+                t-Button--hoverIconPush
+            ]
+            icon: fa-sm fa-angle-double-left
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 2
+            }
+        }
+    )
+
+    button new-1 (
+        buttonName: forward
+        label: Forward
+        layout {
+            sequence: 10
+            region: @pipeline-view
+            slot: bottom
+        }
+        appearance {
+            buttonTemplate: @/icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--small
+                t-Button--simple
+                t-Button--hoverIconPush
+            ]
+            icon: fa-sm fa-angle-double-right
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 16
+            }
+        }
+    )
+
+)
+

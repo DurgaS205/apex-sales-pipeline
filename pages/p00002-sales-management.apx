@@ -1,0 +1,385 @@
+page 2 (
+    name: Sales Management
+    alias: SALES-MANAGEMENT
+    title: Sales Management
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @/title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @/breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region sales-management (
+        name: Sales Management
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select LEAD_ID,
+                       LEAD_NAME,
+                       COMPANY_NAME,
+                       EMAIL,
+                       PHONE,
+                       SOURCE,
+                       OPP_ID,
+                       DEAL_VALUE,
+                       STAGE,
+                       EXPECTED_CLOSE_DATE
+                  from SALES_PIPELINE3
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/interactive-report
+            templateOptions: [
+                #DEFAULT#
+                t-IRR-region--hideHeader js-addHiddenHeadingRoleDesc
+            ]
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 4
+                items: {
+                    P4_OPP_ID: #OPP_ID#
+                }
+            }
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        advanced {
+            savedReportMappingIdentifier: 8080343543578628115
+        }
+
+        column COMPANY_NAME (
+            type: plainText
+            heading {
+                heading: Company Name
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column DEAL_VALUE (
+            type: plainText
+            heading {
+                heading: Deal Value
+                alignment: end
+            }
+            layout {
+                sequence: 100
+                columnAlignment: end
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column EMAIL (
+            type: plainText
+            heading {
+                heading: Email
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column EXPECTED_CLOSE_DATE (
+            type: plainText
+            heading {
+                heading: Expected Close Date
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                dataType: DATE
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column LEAD_ID (
+            type: plainText
+            heading {
+                heading: Lead Id
+                alignment: end
+            }
+            layout {
+                sequence: 20
+                columnAlignment: end
+            }
+            source {
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column LEAD_NAME (
+            type: plainText
+            heading {
+                heading: Lead Name
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column OPP_ID (
+            type: plainText
+            heading {
+                heading: Opp Id
+                alignment: end
+            }
+            layout {
+                sequence: 90
+                columnAlignment: end
+            }
+            source {
+                primaryKey: true
+                dataType: NUMBER
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column PHONE (
+            type: plainText
+            heading {
+                heading: Phone
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column SOURCE (
+            type: plainText
+            heading {
+                heading: Source
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column STAGE (
+            type: plainText
+            heading {
+                heading: Stage
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport primary (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn COMPANY_NAME (
+                sequence: 3
+            )
+
+            displayColumn DEAL_VALUE (
+                sequence: 8
+            )
+
+            displayColumn EMAIL (
+                sequence: 4
+            )
+
+            displayColumn EXPECTED_CLOSE_DATE (
+                sequence: 10
+            )
+
+            displayColumn LEAD_ID (
+                sequence: 1
+            )
+
+            displayColumn LEAD_NAME (
+                sequence: 2
+            )
+
+            displayColumn OPP_ID (
+                sequence: 7
+            )
+
+            displayColumn PHONE (
+                sequence: 5
+            )
+
+            displayColumn SOURCE (
+                sequence: 6
+            )
+
+            displayColumn STAGE (
+                sequence: 9
+            )
+
+        )
+
+    )
+
+    button back (
+        buttonName: BACK
+        label: Back
+        layout {
+            sequence: 20
+            region: @sales-management
+            slot: bottom
+            horizontalAlignment: left
+        }
+        appearance {
+            buttonTemplate: @/icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--small
+                t-Button--simple
+                t-Button--hoverIconPush
+            ]
+            icon: fa-sm fa-angle-double-left
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 1
+            }
+        }
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Create
+        layout {
+            sequence: 10
+            region: @sales-management
+            slot: belowBox
+            horizontalAlignment: left
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 4
+            }
+        }
+    )
+
+    button forward (
+        buttonName: FORWARD
+        label: Forward
+        layout {
+            sequence: 10
+            region: @sales-management
+            slot: bottom
+        }
+        appearance {
+            buttonTemplate: @/icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--small
+                t-Button--simple
+                t-Button--hoverIconPush
+            ]
+            icon: fa-sm fa-angle-double-right
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 3
+            }
+        }
+    )
+
+)
+

@@ -1,0 +1,258 @@
+list navigation-bar (
+    name: Navigation Bar
+
+    entry app-user (
+        label: &APP_USER.
+        icon {
+            imageIconCssClasses: fa-user
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                type: url
+                url: #
+            }
+        }
+        userDefinedAttributes {
+            2: has-username
+        }
+    )
+
+    entry list_item (
+        label: ---
+        layout {
+            sequence: 20
+            parentEntry: @app-user
+        }
+        link {
+            target: {
+                type: url
+                url: separator
+            }
+        }
+        serverSideCondition {
+            type: userIsAuthenticated
+        }
+    )
+
+    entry sign-out (
+        label: Sign Out
+        icon {
+            imageIconCssClasses: fa-sign-out
+        }
+        layout {
+            sequence: 30
+            parentEntry: @app-user
+        }
+        link {
+            target: {
+                type: url
+                url: &LOGOUT_URL.
+            }
+        }
+        serverSideCondition {
+            type: userIsAuthenticated
+        }
+    )
+
+)
+
+list navigation-menu (
+    name: Navigation Menu
+
+    entry customer-profile (
+        label: CUSTOMER_PROFILE
+        icon {
+            imageIconCssClasses: fa-file-o
+        }
+        layout {
+            sequence: 90
+        }
+        isCurrent {
+            type: pages
+            pages: 17
+        }
+        link {
+            target: {
+                page: 17
+            }
+        }
+    )
+
+    entry customers (
+        label: CUSTOMERS
+        icon {
+            imageIconCssClasses: fa-cards
+        }
+        layout {
+            sequence: 80
+        }
+        isCurrent {
+            type: pages
+            pages: 16
+        }
+        link {
+            target: {
+                page: 16
+            }
+        }
+    )
+
+    entry home (
+        label: Home
+        icon {
+            imageIconCssClasses: fa-home
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 1
+            }
+        }
+    )
+
+    entry leads (
+        label: LEADS
+        icon {
+            imageIconCssClasses: fa-table
+        }
+        layout {
+            sequence: 120
+            parentEntry: @home
+        }
+        isCurrent {
+            type: pages
+            pages: 5
+        }
+        link {
+            target: {
+                page: 5
+            }
+        }
+    )
+
+    entry pipeline-view (
+        label: Pipeline View
+        icon {
+            imageIconCssClasses: fa-area-chart
+        }
+        layout {
+            sequence: 40
+        }
+        isCurrent {
+            type: pages
+            pages: 3
+        }
+        link {
+            target: {
+                page: 3
+            }
+        }
+    )
+
+    entry sales-form (
+        label: Sales Form
+        icon {
+            imageIconCssClasses: fa-forms
+        }
+        layout {
+            sequence: 30
+            parentEntry: @sales-management
+        }
+        isCurrent {
+            type: pages
+            pages: 4
+        }
+        link {
+            target: {
+                page: 4
+            }
+        }
+    )
+
+    entry sales-management (
+        label: Sales Management
+        icon {
+            imageIconCssClasses: fa-table
+        }
+        layout {
+            sequence: 60
+        }
+        isCurrent {
+            type: pages
+            pages: 2
+        }
+        link {
+            target: {
+                page: 2
+            }
+        }
+    )
+
+    entry user-interaction (
+        label: USER_INTERACTION
+        icon {
+            imageIconCssClasses: fa-forms
+        }
+        layout {
+            sequence: 100
+            parentEntry: @customer-profile
+        }
+        isCurrent {
+            type: pages
+            pages: 11
+        }
+        link {
+            target: {
+                page: 11
+            }
+        }
+    )
+
+)
+
+list user-interaction (
+    name: USER_INTERACTION
+
+    entry step-1 (
+        label: Step 1
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 6
+            }
+        }
+    )
+
+    entry step-2 (
+        label: Step 2
+        layout {
+            sequence: 20
+        }
+        link {
+            target: {
+                page: 9
+            }
+        }
+    )
+
+    entry step-3 (
+        label: Step 3
+        layout {
+            sequence: 30
+        }
+        link {
+            target: {
+                page: 10
+            }
+        }
+    )
+
+)
+

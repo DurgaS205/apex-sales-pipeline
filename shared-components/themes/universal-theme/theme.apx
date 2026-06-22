@@ -1,0 +1,86 @@
+theme universal-theme (
+    name: Universal Theme
+    themeNumber: 42
+    baseTheme: ut-26.1
+    style {
+        currentThemeStyle: @iris-copy-1
+    }
+    javaScript {
+        fileUrls: [
+            #APEX_FILES#libraries/apex/#MIN_DIRECTORY#widget.stickyWidget#MIN#.js?v=#APEX_VERSION#
+            #THEME_FILES#js/theme42#MIN#.js?v=#APEX_VERSION#
+        ]
+    }
+    css {
+        fileUrls: #THEME_FILES#css/Core#MIN#.css?v=#APEX_VERSION#
+    }
+    componentDefaults {
+        page: @/standard
+        navigationBarList: @/navigation-bar
+        navigationMenuListPosition: side
+        navigationMenuListTop: @/top-navigation-menu
+        navigationMenuListSide: @/side-navigation-menu
+        loginPage: @/login
+        errorPage: @/login
+        printerFriendlyPage: @/standard
+        breadcrumb: @/breadcrumb
+        button: @/text
+        defaultLabel: @/optional-floating
+        optionalLabel: @/optional-floating
+        requiredLabel: @/required-floating
+        list: @/links-list
+        region: @/standard
+        classicReport: @/standard
+    }
+    regionDefaults {
+        breadcrumbs: @/title-bar
+        charts: @/standard
+        forms: @/standard
+        lists: @/standard
+        reports: @/standard
+        wizards: @/standard
+        interactiveReports: @/interactive-report
+    }
+    dialogDefaults {
+        dialogContentRegion: @/blank-with-attributes
+        dialogButtonRegion: @/buttons-container
+        dialogPage: @/modal-dialog
+    }
+    icons {
+        library: fontApex
+    }
+    advanced {
+        filePrefix: #APEX_FILES#themes/theme_42/26.1/
+        identifier: UNIVERSAL_THEME
+    }
+
+    style iris-copy-1 (
+        name: Iris (copy_1)
+        css {
+            fileUrls: #APEX_FILES#libraries/oracle-fonts/oraclesans-apex#MIN#.css?v=#APEX_VERSION#
+        }
+        themeRollerAttributes {
+            inputParameterFileUrls: #THEME_FILES#less/theme/Iris.less
+            outputCssFileUrl: #THEME_DB_FILES#11224257838526129354.css
+            jsonConfig: "{\"classes\":[],\"vars\":{\"@g_Color-Palette-3\":\"#cedddc\",\"@g_Color-Palette-3-FG\":\"#000000\",\"@g_Header_Style\":\"dark\",\"@g_Nav_Style\":\"light\",\"@g_FontFamily\":\"system\",\"@g_Color-Palette-1\":\"#9cb7bb\",\"@g_Color-Palette-1-FG\":\"#ffffff\",\"@g_Color-Palette-2\":\"#b6a188\",\"@g_Color-Palette-2-FG\":\"#ffffff\",\"@g_Color-Palette-4\":\"#cfc4bc\",\"@g_Color-Palette-4-FG\":\"#ffffff\",\"@g_Color-Palette-6\":\"#ddc2c9\",\"@g_Color-Palette-6-FG\":\"#ffffff\",\"@g_Color-Palette-7\":\"#ea9e78\",\"@g_Color-Palette-7-FG\":\"#ffffff\",\"@g_Color-Palette-8\":\"#ae9acc\",\"@g_Color-Palette-8-FG\":\"#ffffff\",\"@g_Color-Palette-9\":\"#ccbba0\",\"@g_Color-Palette-9-FG\":\"#000000\",\"@g_Color-Palette-11\":\"#a0bcc6\",\"@g_Color-Palette-11-FG\":\"#ffffff\",\"@g_Color-Palette-10\":\"#d5a9ee\",\"@g_Color-Palette-10-FG\":\"#ffffff\",\"@g_Color-Palette-12\":\"#9fb8a5\",\"@g_Color-Palette-12-FG\":\"#ffffff\",\"@g_Color-Palette-13\":\"#8b8076\",\"@g_Color-Palette-13-FG\":\"#ffffff\",\"@g_Color-Palette-14\":\"#889faa\",\"@g_Color-Palette-14-FG\":\"#ffffff\",\"@g_Link-Base\":\"#a8e0f5\"},\"customCSS\":\"\",\"useCustomLess\":\"N\"}"
+        }
+        advanced {
+            endUserCanPick: true
+            accessibilityTested: true
+        }
+    )
+
+    style vita-slate-copy-1 (
+        name: Vita - Slate (copy_1)
+        themeRollerAttributes {
+            inputParameterFileUrls: #THEME_FILES#less/theme/Vita-Slate.less
+            outputCssFileUrl: #THEME_DB_FILES#7431242384447261653.css
+            jsonConfig: "{\"classes\":[],\"vars\":{\"@g_Accent-BG\":\"#0f766e\",\"@g_Accent-OG\":\"#a4bdbd\",\"@g_Link-Base\":\"#09529c\",\"@g_Container-BorderRadius\":\"22px\",\"@g_Body-BG\":\"#e9fcfc\",\"@g_Body-Text\":\"#000000\",\"@g_Actions-Col-BG\":\"#b4b8d5\",\"@g_Actions-Col-Text\":\"#000000\",\"@g_Button-BorderRadius\":\"16px\",\"@g_Button-BG\":\"#a8cfcf\",\"@g_Button-Text\":\"#080909\",\"@l_Button-Hot-BG\":\"#0f766e\",\"@l_Button-Hot-Text\":\"#f2f1f1\",\"@g_Form-BorderRadius\":\"18px\",\"@g_Nav_Style\":\"dark\",\"@Actions-Exp\":\"280px\"},\"customCSS\":\"\",\"useCustomLess\":\"N\"}"
+        }
+        advanced {
+            endUserCanPick: true
+        }
+    )
+
+)
+

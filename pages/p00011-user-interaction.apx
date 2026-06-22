@@ -1,0 +1,354 @@
+page 11 (
+    name: USER_INTERACTION
+    alias: USER-INTERACTION
+    title: USER_INTERACTION
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @/title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @/breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region user-interaction (
+        name: USER_INTERACTION
+        type: form
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT ACTIVITY_ID,
+                       LEAD_ID,
+                       ACTIVITY_DATE,
+                       ACTIVITY_TYPE,
+                       NOTES,
+                       NEXT_FOLLOWUP
+                FROM CUSTOMER_ACTIVITY2
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+        }
+    )
+
+    pageItem P11_ACTIVITY_DATE (
+        type: datePicker
+        label {
+            label: Activity Date
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @user-interaction
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 255
+        }
+        source {
+            formRegion: @user-interaction
+            column: ACTIVITY_DATE
+            dataType: date
+        }
+    )
+
+    pageItem P11_ACTIVITY_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @user-interaction
+            slot: regionBody
+        }
+        source {
+            formRegion: @user-interaction
+            column: ACTIVITY_ID
+            dataType: number
+            queryOnly: true
+            primaryKey: true
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P11_ACTIVITY_TYPE (
+        type: selectList
+        label {
+            label: Activity Type
+            alignment: left
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC:CALL;CALL,EMAIL;EMAIL,MEETING;MEETING,DEMO;DEMO,PROPOSAL;PROPOSAL,FOLLOW_UP;FOLLOW_UP,NEGOTIATION;NEGOTIATION,SITE_VISIT;SITE_VISIT,PRESENTATION;PRESENTATION,CLOSURE;CLOSURE
+        }
+        layout {
+            sequence: 40
+            region: @user-interaction
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        source {
+            formRegion: @user-interaction
+            column: ACTIVITY_TYPE
+            dataType: varchar2
+        }
+    )
+
+    pageItem P11_LEAD_ID (
+        type: numberField
+        label {
+            label: Lead Id
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @user-interaction
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            formRegion: @user-interaction
+            column: LEAD_ID
+            dataType: number
+        }
+    )
+
+    pageItem P11_NEXT_FOLLOWUP (
+        type: datePicker
+        label {
+            label: Next Followup
+            alignment: left
+        }
+        layout {
+            sequence: 70
+            region: @user-interaction
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 255
+        }
+        source {
+            formRegion: @user-interaction
+            column: NEXT_FOLLOWUP
+            dataType: date
+        }
+    )
+
+    pageItem P11_NOTES (
+        type: textarea
+        label {
+            label: Notes
+            alignment: left
+        }
+        layout {
+            sequence: 60
+            region: @user-interaction
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 60
+            height: 4
+        }
+        validation {
+            maxLength: 500
+        }
+        source {
+            formRegion: @user-interaction
+            column: NOTES
+            dataType: varchar2
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @user-interaction
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 17
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Create
+        layout {
+            sequence: 40
+            region: @user-interaction
+            slot: create
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: insert
+        }
+    )
+
+    button delete (
+        buttonName: DELETE
+        label: Delete
+        layout {
+            sequence: 20
+            region: @user-interaction
+            slot: delete
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            executeValidations: false
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: delete
+            requiresConfirmation: true
+        }
+        confirmation {
+            message: &APP_TEXT$DELETE_MSG!RAW.
+            style: danger
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Apply Changes
+        layout {
+            sequence: 30
+            region: @user-interaction
+            slot: change
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: update
+        }
+    )
+
+    process initialize-form-user-interaction (
+        name: Initialize form USER_INTERACTION
+        type: formInitialization
+        formRegion: @user-interaction
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 9124897019216543302
+        }
+    )
+
+    process process-form-user-interaction (
+        name: Process form USER_INTERACTION
+        type: formAutoRowProcessing
+        formRegion: @user-interaction
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 9124897460010543302
+        }
+    )
+
+    branch (
+        execution {
+            sequence: 1
+        }
+        behavior {
+            target: {
+                page: 1
+            }
+        }
+    )
+
+)
+

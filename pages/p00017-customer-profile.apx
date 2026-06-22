@@ -1,0 +1,390 @@
+page 17 (
+    name: CUSTOMER_PROFILE
+    alias: CUSTOMER-PROFILE
+    title: CUSTOMER_PROFILE
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 20
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @/title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @/breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region customers_1 (
+        name: CUSTOMERS
+        type: cards
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT
+                    LEAD_ID,
+                    COMPANY_NAME,
+                    LEAD_NAME,
+                    EMAIL,
+                    PHONE,
+                    DEAL_VALUE,
+                    STAGE,
+                  EXPECTED_CLOSE_DATE
+                FROM SALES_PIPELINE3
+                WHERE OPP_ID = :P17_OPP_ID
+                ```
+        }
+        layout {
+            sequence: 30
+            slot: body
+        }
+        appearance {
+            template: @/cards-container
+            templateOptions: [
+                #DEFAULT#
+                t-CardsRegion--hideHeader js-addHiddenHeadingRoleDesc
+            ]
+        }
+        componentAppearance {
+            layout: horizontal
+        }
+        card {
+            primaryKeyColumn1: LEAD_ID
+        }
+        title {
+            column: COMPANY_NAME
+        }
+        body {
+            advancedFormatting: true
+            htmlExpression:
+                ```html
+                <div class="profile-grid">
+                  <div>
+                
+                🏢 <b>Lead Number:</b> &LEAD_ID.<br>
+                
+                👤 <b>Lead Name:</b> &LEAD_NAME.<br>
+                
+                📧 <b>Email:</b> &EMAIL.<br>
+                </div>
+                
+                  <div>
+                📱 <b>Phone:</b> &PHONE.<br>
+                
+                💰 <b>Deal Value:</b> ₹ &DEAL_VALUE.<br>
+                
+                📅 <b>Expected Close Date:</b> &EXPECTED_CLOSE_DATE.<br>
+                
+                  </div>
+                </div>
+                ```
+        }
+        iconAndBadge {
+            iconSource: iconClass
+            iconCssClasses: fa-user
+            badgeColumn: STAGE
+            badgeLabel: &STAGE.
+        }
+    )
+
+    region tasks_1 (
+        name: Tasks
+        type: themeTemplateComponent/timeline
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT
+                    ACTIVITY_TYPE,
+                    NOTES,
+                    ACTIVITY_DATE,
+                    ACTIVITY_ID
+                FROM CUSTOMER_ACTIVITY2
+                WHERE LEAD_ID = :P17_LEAD_ID
+                ```
+        }
+        orderBy {
+            type: staticValue
+            orderByClause: ACTIVITY_TYPE
+        }
+        layout {
+            sequence: 60
+            slot: body
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+            icon: fa-check
+        }
+        componentAppearance {
+            display: report
+        }
+        settings {
+            userName: ACTIVITY_TYPE
+            date: ACTIVITY_DATE
+            title: ACTIVITY_TYPE
+            description: NOTES
+        }
+        pagination {
+            entitiesPerPage: 50
+        }
+
+        column ACTIVITY_DATE (
+            layout {
+                sequence: 30
+            }
+            source {
+                databaseColumn: ACTIVITY_DATE
+                dataType: date
+            }
+        )
+
+        column ACTIVITY_ID (
+            layout {
+                sequence: 60
+            }
+            source {
+                databaseColumn: ACTIVITY_ID
+                dataType: number
+            }
+        )
+
+        column ACTIVITY_TYPE (
+            layout {
+                sequence: 40
+            }
+            source {
+                databaseColumn: ACTIVITY_TYPE
+                dataType: varchar2
+            }
+        )
+
+        column NOTES (
+            layout {
+                sequence: 50
+            }
+            source {
+                databaseColumn: NOTES
+                dataType: varchar2
+            }
+        )
+
+        action action (
+            position: titleLink
+            layout {
+                sequence: 10
+            }
+            behavior {
+                target: {
+                    page: 11
+                    items: {
+                        P11_ACTIVITY_ID: &ACTIVITY_ID.
+                    }
+                }
+            }
+        )
+
+    )
+
+    pageItem P17_ACTIVITY_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @tasks_1
+            slot: regionBody
+        }
+    )
+
+    pageItem P17_LEAD_ID (
+        type: hidden
+        layout {
+            sequence: 50
+            slot: body
+        }
+    )
+
+    pageItem P17_OPP_ID (
+        type: hidden
+        layout {
+            sequence: 20
+            slot: body
+        }
+    )
+
+    button back (
+        buttonName: BACK
+        label: Back
+        layout {
+            sequence: 10
+            region: @tasks_1
+            slot: bottom
+            horizontalAlignment: left
+        }
+        appearance {
+            buttonTemplate: @/icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--tiny
+                t-Button--primary
+                t-Button--simple
+                t-Button--hoverIconPush
+            ]
+            icon: fa-sm fa-angle-double-left
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 16
+            }
+        }
+    )
+
+    button update (
+        buttonName: CREATE
+        label: Create
+        layout {
+            sequence: 20
+            region: @tasks_1
+            slot: bottom
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 11
+                items: {
+                    P11_LEAD_ID: &P17_LEAD_ID.
+                    P11_ACTIVITY_ID: &P17_ACTIVITY_ID.
+                }
+            }
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: insert
+        }
+    )
+
+    dynamicAction p17-stage (
+        name: P17_STAGE
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P17_PROGRESS
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    var stage = $v("P17_STAGE");
+                    
+                    var percent = 0;
+                    
+                    switch(stage){
+                        case "Lead":
+                            percent = 16;
+                            break;
+                        case "Qualified":
+                            percent = 33;
+                            break;
+                        case "Demo":
+                            percent = 50;
+                            break;
+                        case "Proposal":
+                            percent = 66;
+                            break;
+                        case "Negotiation":
+                            percent = 83;
+                            break;
+                        case "Won":
+                            percent = 100;
+                            break;
+                    }
+                    
+                    $("#progressBar")
+                        .css("width", percent + "%")
+                        .text(percent + "%");
+                    
+                    $("#stageText").text(stage);
+                    ```
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    process save-activity (
+        name: SAVE_ACTIVITY
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                INSERT INTO CUSTOMER_ACTIVITY2 (
+                    LEAD_ID,
+                    ACTIVITY_DATE,
+                    ACTIVITY_TYPE,
+                    NOTES,
+                    NEXT_FOLLOWUP,
+                    STAGE
+                )
+                VALUES (
+                    :P17_LEAD_ID,
+                    SYSDATE,
+                    :P17_ACTIVITY_TYPE,
+                    :P17_NOTES,
+                    :P17_NEXT_FOLLOWUP,
+                    :P17_STAGE
+                );
+                
+                UPDATE SALES_PIPELINE3
+                SET STAGE = :P17_STAGE
+                WHERE LEAD_ID = :P17_LEAD_ID;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        successMessage {
+            successMessage: Activity Saved Successfully
+        }
+        advanced {
+            executionMappingIdentifier: 8067362220239520231
+        }
+    )
+
+)
+
